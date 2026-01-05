@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Avaliação - Escola Especializada</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Times+New+Roman&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <header class="header-oficial">
+        <div class="header-content">
+            <img src="assets/col.png" alt="Brasão" class="logo-topo"> 
+            <div class="header-texto">
+                <h1>CENTRO OCUPACIONAL DE LONDRINA</h1>
+                <p>Atendimento nas Áreas de Assistência Social, Educação e Saúde</p>
+                <small>Fundado em 22/06/1985 - CNPJ 78.962.263/0001-79</small>
+            </div>
+            
+            <div class="user-menu no-print">
+                <button id="btn-abrir-banco" class="btn-action" title="Abrir Banco de Dados">
+                    <i class="fas fa-database"></i> Registros
+                </button>
+            </div>
+        </div>
+        <div class="titulo-documento">
+            RELATÓRIO DE AVALIAÇÃO DE INGRESSO NA ESCOLA ESPECIALIZADA
+        </div>
+    </header>
+
+    <main class="folha-a4">
+        <form id="form-relatorio">
+
+            <div class="secao-relatorio">
+                <h3 class="titulo-secao">1. DADOS DE IDENTIFICAÇÃO</h3>
+                
+                <div class="grid-3">
+                    <div class="input-group">
+                        <label>NRE:</label>
+                        <input type="text" id="nre" value="Londrina" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Município:</label>
+                        <input type="text" id="municipio" value="Londrina" readonly>
+                    </div>
+                    <div class="input-group">
+                        <label>Escola:</label>
+                        <input type="text" id="escola" value="Centro Ocupacional de Londrina" readonly>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Estudante:</label>
+                        <input type="text" id="nomeAluno" required placeholder="Nome completo do aluno">
+                    </div>
+                    <div class="input-group">
+                        <label>Filiação:</label>
+                        <input type="text" id="filiacao" placeholder="Mãe / Pai">
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="input-group">
+                        <label>Data Nascimento:</label>
+                        <input type="date" id="dataNasc">
+                    </div>
+                    <div class="input-group">
+                        <label>Idade:</label>
+                        <input type="text" id="idade" readonly class="bg-gray">
+                    </div>
+                    <div class="input-group">
+                        <label>Data da Avaliação:</label>
+                        <input type="date" id="dataAvaliacao">
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Avaliador(es):</label>
+                    <input type="text" id="avaliadores" placeholder="Nome dos profissionais">
+                </div>
+            </div>
+
+            <div class="secao-relatorio">
+                <h3 class="titulo-secao">2. SÍNTESE DAS ÁREAS AVALIADAS</h3>
+                
+                <div class="sub-secao">
+                    <div class="label-com-botao">
+                        <label><strong>1.2 Avaliação Pedagógica</strong> (Habilidades conceituais, sociais e práticas):</label>
+                        <button type="button" id="btn-helper-pedagogico" class="btn-small no-print"><i class="fas fa-list-check"></i> Assistente de Texto</button>
+                    </div>
+                    <textarea id="txtPedagogica" rows="6"></textarea>
+                </div>
+
+                <div class="sub-secao">
+                    <label><strong>1.3 Avaliação Clínica</strong> (Sintetizar desempenho. Obs: Anexar laudo se externo):</label>
+                    <textarea id="txtClinica" rows="4"></textarea>
+                </div>
+
+                <div class="sub-secao">
+                    <label><strong>1.4 Avaliação do Serviço Social</strong> (Entrevistas e observações):</label>
+                    <textarea id="txtSocial" rows="4"></textarea>
+                </div>
+            </div>
+
+            <div class="secao-relatorio">
+                <h3 class="titulo-secao">3. CONCLUSÃO DIAGNÓSTICA</h3>
+                <p class="desc-campo no-print">Descrever a conclusão globalizada do avaliado.</p>
+                <textarea id="txtConclusao" rows="5"></textarea>
+            </div>
+
+            <div class="secao-relatorio">
+                <h3 class="titulo-secao">4. INDICAÇÕES PEDAGÓGICAS</h3>
+                <p class="desc-campo no-print">Subsídios para o PAI (Plano de Atendimento Individualizado).</p>
+                <textarea id="txtIndicacoes" rows="5"></textarea>
+            </div>
+
+            <div class="secao-relatorio">
+                <h3 class="titulo-secao">5. ENCAMINHAMENTOS</h3>
+                <textarea id="txtEncaminhamentos" rows="3"></textarea>
+            </div>
+
+            <div class="secao-relatorio">
+                <h3 class="titulo-secao">6. OBSERVAÇÕES COMPLEMENTARES</h3>
+                <textarea id="txtObservacoes" rows="3"></textarea>
+            </div>
+
+            <div class="assinaturas-container">
+                <p class="local-data">Londrina, <span id="data-extenso">_____ de _________________ de ______</span></p>
+                <div class="assinatura-box">
+                     <div class="linha-assinatura">__________________________________________</div>
+                     <p>Assinatura dos Avaliadores</p>
+                </div>
+            </div>
+
+            <div class="actions-bar no-print">
+                <button type="button" id="btn-limpar" class="btn-terciario">Novo / Limpar</button>
+                <button type="submit" id="btn-salvar" class="btn-primario"><i class="fas fa-save"></i> Salvar Relatório</button>
+                <button type="button" id="btn-imprimir" class="btn-secundario"><i class="fas fa-print"></i> Imprimir / PDF</button>
+            </div>
+        </form>
+    </main>
+
+    <div id="modal-banco" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Registros Salvos</h3>
+                <button class="btn-fechar-modal" data-target="modal-banco">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="input-busca" placeholder="Buscar por nome do aluno..." class="input-full">
+                <div id="lista-resultados" class="lista-scroll"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-checklist" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Assistente: Avaliação Pedagógica</h3>
+                <button class="btn-fechar-modal" data-target="modal-checklist">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="hint">Selecione os itens observados para gerar o texto.</p>
+                <div id="checklist-items-container">
+                    </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="btn-confirmar-checklist" class="btn-primario">Gerar Texto</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
